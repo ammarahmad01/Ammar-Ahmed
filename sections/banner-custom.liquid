@@ -1,0 +1,206 @@
+<style>
+/* Gift Guide Banner Styles */
+.banner-custom {
+  position: relative;
+  padding: 80px 20px;
+  overflow: hidden;
+  text-align: left;
+  color: #000;
+  min-height: 600px; /* ensures enough height for image */
+}
+
+.banner-custom::before {
+  content: "";
+  background-image: url({{ section.settings.bg_image | image_url: width:1600,  height:800  }});
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain; /* 👈 makes the full image fit */
+  background-color: #fff;   /* 👈 fills empty space around */
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Optional overlay for readability */
+.banner-custom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6); /* adjust or remove */
+  z-index: 1;
+}
+
+.banner-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  padding-top: 250px; /* 👈 moves text down */
+  padding-left: 10px;
+}
+
+.gift-guide-title {
+  font-size: 5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.gift-guide-description {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+.shop-now-btn {
+  background: #000;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.shop-now-btn:after {
+  content: '→';
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.shop-now-btn:hover {
+  background: #ffeb3b;
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.shop-now-btn:hover:after {
+  transform: translateX(5px);
+}
+
+.banner-text-bar {
+ position: absolute;
+  bottom: 0; /* stick to bottom */
+  left: 0;   /* start at left */
+  width: 100%; /* full width */
+  background-color: #f8f9fa; /* light background */
+  padding: 12px 24px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  text-align: center; /* keep text centered */
+  border-radius: 0; /* remove rounded corners */
+  z-index: 2; /* above background */
+}
+
+/* Responsive */
+/* Responsive Mobile Enhancements */
+@media (max-width: 768px) {
+  .banner-custom {
+    min-height: 400px; /* smaller height for mobile */
+    padding: 40px 15px;
+    text-align: center; /* center text for mobile */
+  }
+
+  .banner-custom::before {
+    background-size: cover; /* better fit on mobile */
+  }
+
+  .banner-container {
+    padding-top: 120px; /* reduce spacing */
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .gift-guide-title {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 15px;
+  }
+
+  .gift-guide-description {
+    font-size: 1rem;
+    max-width: 100%; /* use full width */
+    margin: 0 auto 20px auto;
+    line-height: 1.4;
+    padding: 0 10px;
+  }
+
+  .shop-now-btn {
+    font-size: 0.9rem;
+    padding: 12px 20px;
+    width: auto; /* don’t make it too wide */
+  }
+
+  .banner-text-bar {
+    font-size: 1rem;
+    padding: 10px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gift-guide-title {
+    font-size: 1.6rem;
+  }
+  .gift-guide-description {
+    font-size: 0.9rem;
+  }
+  .shop-now-btn {
+    font-size: 0.85rem;
+    padding: 10px 18px;
+  }
+  .banner-text-bar {
+    font-size: 0.9rem;
+  }
+}
+
+</style>
+
+<section class="banner-custom">
+  <div class="banner-container">
+    <h1 class="gift-guide-title">{{ section.settings.main_title }}</h1>
+    <p class="gift-guide-description">{{ section.settings.main_description }}</p>
+    <button class="shop-now-btn">{{ section.settings.shop_now_text }}</button>
+  </div>
+  <div class="banner-text-bar">
+    SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gift Guide Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "main_title",
+      "label": "Main Title",
+      "default": "The Gift Guide"
+    },
+    {
+      "type": "textarea",
+      "id": "main_description",
+      "label": "Main Description",
+      "default": "Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season."
+    },
+    {
+      "type": "text",
+      "id": "shop_now_text",
+      "label": "Shop Now Button Text",
+      "default": "SHOP NOW"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift Guide Banner"
+    }
+  ]
+}
+{% endschema %}

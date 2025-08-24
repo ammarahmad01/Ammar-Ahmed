@@ -1,0 +1,191 @@
+<style>
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: #f8f9fa;
+  position: relative;
+}
+
+.header-logo img {
+  max-height: 50px;
+  width: auto;
+  display: block;
+}
+
+.header-logo-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.header-tagline {
+  font-size: 1.4rem;
+  font-weight: 500;
+  text-align: center;
+  flex: 1;
+}
+
+.header-button {
+  background-color: #ffeb3b; /* Yellow */
+  border: none;
+  outline: none;
+  padding: 10px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.header-button:after {
+  content: "→";
+  margin-left: 8px;
+}
+
+.header-button:hover {
+  background-color: #000;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* ---------- MOBILE VIEW ---------- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  width: 30px;
+  height: 25px;
+  gap: 5px;
+}
+.hamburger span {
+  display: block;
+  height: 3px;
+  background: #333;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* Dropdown menu (for mobile) */
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 60px;
+  left: 15px;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 10px;
+  z-index: 1000;
+}
+.mobile-menu.active {
+  display: block;
+}
+
+/* Responsive rules */
+@media (max-width: 768px) {
+  .header-bar {
+    justify-content: center; /* center logo */
+    padding: 10px 20px;
+  }
+
+  /* Hide tagline + button */
+  .header-tagline,
+  .header-button {
+    display: none;
+  }
+
+  /* Show hamburger */
+  .hamburger {
+    display: flex;
+    position: absolute;
+    left: 20px;
+  }
+
+  /* Center logo */
+  .header-logo {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-logo img {
+    max-height: 40px;
+  }
+  .header-logo-text {
+    font-size: 1.4rem;
+  }
+}
+</style>
+
+<header class="header-bar">
+  <!-- Hamburger (only for mobile) -->
+  <div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('active')">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Logo -->
+  <div class="header-logo">
+    {% if section.settings.logo_image != blank %}
+      {{ section.settings.logo_image | image_url: width: 200 | image_tag: alt: "Logo" }}
+    {% else %}
+      <span class="header-logo-text">{{ section.settings.logo_text }}</span>
+    {% endif %}
+  </div>
+
+  <!-- Tagline (hidden on mobile) -->
+  <div class="header-tagline">
+    {{ section.settings.tagline }}
+  </div>
+
+  <!-- Desktop Button (hidden on mobile) -->
+  <button class="header-button">
+    {{ section.settings.button_text }}
+  </button>
+
+  <!-- Mobile Dropdown -->
+  <div class="mobile-menu">
+    <button class="header-button">
+      {{ section.settings.button_text }}
+    </button>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Custom Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo Image"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text (fallback if no image)",
+      "default": "TISSO VISON"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Find the ideal gift for your loved ones."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "CHOOSE GIFT"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Header"
+    }
+  ]
+}
+{% endschema %}
